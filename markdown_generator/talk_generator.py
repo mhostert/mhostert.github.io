@@ -44,8 +44,20 @@ loc_dict = {}
 for row, item in talks.iterrows():
     if item.venue != "":
         print(item.venue)
-        year = f"20{item.date[5:]}"
-        month = item.date[:2]
+        # Extract date parts - assuming format is MM/DD/YYYY or MM/YYYY
+        date_str = str(item.date).strip()
+        date_parts = date_str.split("/")
+        if len(date_parts) >= 2:
+            month = date_parts[0].strip().zfill(2)  # Ensure 2-digit month
+            # Check if year is already 4 digits or 2 digits
+            year_part = date_parts[-1].strip()  # Get last part (year)
+            if len(year_part) == 2:
+                year = f"20{year_part}"
+            else:
+                year = year_part
+        else:
+            month = "01"
+            year = "2026"
         print(month, year)
         if len(str(item.ID)) == 1:
             id_for_sorting = f"000{item.ID}"
@@ -76,7 +88,7 @@ for row, item in talks.iterrows():
             md += 'venue: "' + item.venue + '"\n'
 
         if len(str(item.date)) > 0:
-            md += "date: " + month + "/" + year[2:] + "\n"
+            md += 'date: "' + month + "/" + year + '"\n'
 
         if len(str(item.location)) > 0:
             md += 'location: "' + str(item.location) + '"\n'
