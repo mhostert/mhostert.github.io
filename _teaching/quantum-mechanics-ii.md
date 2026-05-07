@@ -35,6 +35,7 @@ The most up to date information will be available on the UI ICON page.
 *  <a href="https://mhostert.github.io/files/teaching/QM_II/4_second_quantization.pdf"> Second Quantization</a>
 *  <a href="https://mhostert.github.io/files/teaching/QM_II/4_fermi_gas.pdf"> Fermi Gas</a>
 *  <a href="https://mhostert.github.io/files/teaching/QM_II/4_relativistic_fields.pdf"> Relativistic Quantum Fields</a>
+*  <a href="https://mhostert.github.io/files/teaching/QM_II/4_dirac_equation.pdf"> Dirac Equation</a>
 
 **Homework Assignments:**
 
@@ -48,14 +49,14 @@ The most up to date information will be available on the UI ICON page.
 * <a href="https://mhostert.github.io/files/teaching/QM_II/HW_8.pdf">HW 8: Breit-Wigner Resonance</a>   (<a href="https://mhostert.github.io/files/teaching/QM_II/HW_8_solved.pdf">solutions</a>)
 * <a href="https://mhostert.github.io/files/teaching/QM_II/HW_9.pdf">HW 9: Scattering and Identical Particles</a>  (<a href="https://mhostert.github.io/files/teaching/QM_II/HW_9_solved_v2.pdf">solutions</a>)
 * <a href="https://mhostert.github.io/files/teaching/QM_II/HW_10_solved.pdf">HW 10: Exchange Force </a> (<a href="https://mhostert.github.io/files/teaching/QM_II/HW_10_solved.pdf">solutions</a>)
-* <a href="https://mhostert.github.io/files/teaching/QM_II/HW_10_solved.pdf">HW 11: Scalar Field </a>
+* <a href="https://mhostert.github.io/files/teaching/QM_II/HW_11.pdf">HW 11: Scalar Field </a> (<a href="https://mhostert.github.io/files/teaching/QM_II/HW_11_solved.pdf">solutions</a>)
 
 
 **Exams**
 
 * <a href="https://mhostert.github.io/files/teaching/QM_II/exam_midterm_1.pdf"> Midterm 1</a> (solutions in class)
 * <a href="https://mhostert.github.io/files/teaching/QM_II/exam_midterm_2_v2.pdf"> Midterm 2</a> (solutions in class)
-* Final exam
+* Final exam 1
 
 **Review Problem Sets:**
 
