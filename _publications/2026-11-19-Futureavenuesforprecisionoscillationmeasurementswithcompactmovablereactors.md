@@ -1,6 +1,6 @@
 ---
 title: 'Future avenues for precision oscillation measurements with compact movable reactors'
-pub_number: 1
+pub_number: 2
 authors:  Matheus Hostert,  Stephan A. Meighen-Berger,  Maxim Pospelov
 collection: publication
 permalink: /publication/2026-11-19-Futureavenuesforprecisionoscillationmeasurementswithcompactmovablereactors
