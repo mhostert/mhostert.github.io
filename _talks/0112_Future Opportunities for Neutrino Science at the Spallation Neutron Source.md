@@ -5,7 +5,7 @@ id_for_sorting: "0112"
 permalink: /talks/0112
 title: "New Particle Production at Spallation Sources" 
 type: "contributed talk"
-venue: "Future Opportunities for Neutrino Science at the Spallation Neutron Source (upcoming)"
+venue: "Future Opportunities for Neutrino Science at the Spallation Neutron Source"
 date: "10/2026"
 location: "USA"
 link: True 
