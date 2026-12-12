@@ -49,5 +49,6 @@ The most up to date information will be available on the UI ICON page.
 * <a href="https://mhostert.github.io/files/teaching/QM_I/HW_6.pdf">HW 6</a> (Midterm 1), <a href="https://mhostert.github.io/files/teaching/QM_I/HW_6_solutions.pdf">solutions</a>
 * <a href="https://mhostert.github.io/files/teaching/QM_I/HW_7.pdf">HW 7</a> (Harmonic Oscillator), <a href="https://mhostert.github.io/files/teaching/QM_I/HW_7_solutions.pdf">solutions</a>
 * <a href="https://mhostert.github.io/files/teaching/QM_I/HW_8_v2.pdf">HW 8</a> (Current and Propagators), <a href="https://mhostert.github.io/files/teaching/QM_I/HW_8_solutions.pdf">solutions</a>
-* <a href="https://mhostert.github.io/files/teaching/QM_I/HW_9.pdf">HW 9</a> (Action)
+* <a href="https://mhostert.github.io/files/teaching/QM_I/HW_9.pdf">HW 9</a> (Action), <a href="https://mhostert.github.io/files/teaching/QM_I/HW_9_solutions.pdf">solutions</a>
 * <a href="https://mhostert.github.io/files/teaching/QM_I/HW_10.pdf">HW 10</a> (Gauge Invariance)
+* <a href="https://mhostert.github.io/files/teaching/QM_I/HW_11.pdf">HW 11</a> (Precession and Density Matrix), <a href="https://mhostert.github.io/files/teaching/QM_I/HW_11_solutions.pdf">solutions</a>

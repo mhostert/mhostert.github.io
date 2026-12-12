@@ -85,7 +85,7 @@ author_profile: true
       </a>
     </div>
     <div class="group-member__info">
-      <h3><a href="https://physics.uiowa.edu/people/sean-chisholm">Sean Chisolm</a></h3>
+      <h3><a href="https://physics.uiowa.edu/people/sean-chisholm">Sean Chisholm</a></h3>
       <p>Ph.D. Student</p>
     </div>
   </div>
