@@ -14,9 +14,7 @@ The most up to date information will be available on the UI ICON page.
 **Fall 2026**
 
 * <a href="https://mhostert.github.io/files/teaching/QM_I/CLAS-Syllabus-Fall-2026-QM-I.pdf">Syllabus</a>
-
 * <a href="https://mhostert.github.io/files/teaching/QM_I/0_course_overview.pdf">Course Overview</a>
-
 * <a href="https://mhostert.github.io/files/teaching/QM_I/0_recommended_reading.pdf">Recommended reading</a>
 
 --- 
@@ -38,6 +36,7 @@ The most up to date information will be available on the UI ICON page.
 * <a href="https://mhostert.github.io/files/teaching/QM_I/3_rotation_intro.pdf">Rotations and Angular Momentum</a>
 * <a href="https://mhostert.github.io/files/teaching/QM_I/3_rotations_two_state.pdf">Quantum Rotations</a>
 * <a href="https://mhostert.github.io/files/teaching/QM_I/review_2.pdf">Review 2</a>
+* <a href="https://mhostert.github.io/files/teaching/QM_I/3_density_matrix.pdf">Density Matrix</a>
 
 
 **Homeworks:**
