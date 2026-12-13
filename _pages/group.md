@@ -111,7 +111,7 @@ author_profile: true
 
 <!-- --- -->
 
-<p style="margin: 1.5rem 0; padding: 0.9rem 1rem; border-left: 4px solid #0791db; background: #d9f5ff; box-shadow: 0 2px 10px rgba(0,0,0,0.08); font-weight: 700; letter-spacing: 0.02em; border-radius: 0.5rem;">
+<p style="margin: 1.5rem 0; padding: 0.9rem 1rem; border-left: 4px solid #d9f5ff; background: #d9f5ff; box-shadow: 0 2px 10px rgba(0,0,0,0.08); font-weight: 700; letter-spacing: 0.02em; border-radius: 0.5rem;">
   <!-- <span style="display: inline-block; margin-right: 0.5rem; padding: 0.2rem 0.55rem; background: #d97706; color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 0.3rem;">Internal</span> -->
   For group documents and resources, see the <a href="https://iowa.sharepoint.com/sites/NeutrinosIowa/">internal group page</a>.
 </p>
