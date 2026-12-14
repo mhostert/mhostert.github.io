@@ -51,3 +51,7 @@ The most up to date information will be available on the UI ICON page.
 * <a href="https://mhostert.github.io/files/teaching/QM_I/HW_9.pdf">HW 9</a> (Action), <a href="https://mhostert.github.io/files/teaching/QM_I/HW_9_solutions.pdf">solutions</a>
 * <a href="https://mhostert.github.io/files/teaching/QM_I/HW_10.pdf">HW 10</a> (Gauge Invariance)
 * <a href="https://mhostert.github.io/files/teaching/QM_I/HW_11.pdf">HW 11</a> (Precession and Density Matrix), <a href="https://mhostert.github.io/files/teaching/QM_I/HW_11_solutions.pdf">solutions</a>
+
+___
+
+* <a href="https://mhostert.github.io/files/teaching/QM_I/Final_Exam_solutions.pdf">Final Exam Solutions</a>
