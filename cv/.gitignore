@@ -1,0 +1,21 @@
+# LaTeX build products (keep them out of the Overleaf repo)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+/cv_short.pdf
+.DS_Store
