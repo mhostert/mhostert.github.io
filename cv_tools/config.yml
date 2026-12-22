@@ -87,10 +87,7 @@ talks:
       venue: New Physics Opportunities at Neutrino Experiments (NPN 2026), Ibaraki, Japan
     - match: {date: 07/2026, venue: Division of Particles and Fields}
       venue: APS Division of Particles and Fields (DPF) 2026, USA
-    # The talk sheet dates NuFact 2026 as 09/2025. Drop `date` once the sheet is fixed
-    # (and change the match date to 09/2026).
-    - match: {date: 09/2025, venue: NuFact 2026}
-      date: 09/2026
+    - match: {date: 09/2026, venue: NuFact 2026}
       venue: NuFact Workshop, Tsung-Dao Lee Institute, China
 
   # Talks that are in the CV but not on the website (same keys as overrides:

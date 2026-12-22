@@ -1,5 +1,7 @@
 import pandas as pd
 import os
+import subprocess
+import sys
 import numpy as np
 
 
@@ -112,7 +114,5 @@ for row, item in talks.iterrows():
 
 # Keep the CV's selected-talks table (cv/talks.tex) and files/academic_CV.pdf
 # in sync with the talks just written (see cv_tools/README.md).
-import subprocess
-import sys
-
-subprocess.run([sys.executable, "../cv_tools/update_cv.py", "--talks-only", "--pdf"], check=False)
+if not os.environ.get("UPDATE_ALL"):  # update_all.sh runs the full CV update itself
+    subprocess.run([sys.executable, "../cv_tools/update_cv.py", "--talks-only", "--pdf"], check=False)

@@ -1,5 +1,9 @@
 # CV tools
 
+**One command for everything:** `./update_all.sh` (repo root). It merges Overleaf edits, imports talks from
+the Google Sheet, regenerates publications from INSPIRE, updates the CV and `files/academic_CV.pdf`, shows
+the changes, and asks before committing and pushing. Options: `--no-pubs`, `--no-talks`, `--yes`.
+
 `cv/` holds the LaTeX CV. It is a `git subtree` of
 [mhostert/MH_CV](https://github.com/mhostert/MH_CV), the repository linked to the Overleaf project.
 

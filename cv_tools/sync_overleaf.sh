@@ -29,7 +29,17 @@ pull() {
     echo "cv/ already contains everything on MH_CV/$BRANCH."
   else
     echo "Merging Overleaf edits from MH_CV/$BRANCH into cv/ ..."
+    # git subtree refuses to merge with a dirty tree (e.g. modified .DS_Store files).
+    local stashed=false
+    if ! git diff-index --quiet HEAD --; then
+      git stash push -q -m "sync_overleaf: autostash before merging Overleaf edits"
+      stashed=true
+    fi
     git subtree merge --prefix "$PREFIX" "$remote_head" -m "Merge Overleaf CV edits into cv/"
+    if $stashed && ! git stash pop -q; then
+      echo "Your local changes conflict with the Overleaf edits. They are kept in 'git stash list'." >&2
+      exit 1
+    fi
   fi
 }
 
