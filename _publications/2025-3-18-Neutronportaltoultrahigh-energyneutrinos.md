@@ -1,6 +1,6 @@
 ---
 title: 'Neutron portal to ultrahigh-energy neutrinos'
-authors:  Gustavo F.S. Alves,  Matheus Hostert,  Maxim Pospelov
+authors: Gustavo F.S. Alves, Matheus Hostert, Maxim Pospelov
 collection: publication
 permalink: /publication/2025-3-18-Neutronportaltoultrahigh-energyneutrinos
 date: 2025-3-18

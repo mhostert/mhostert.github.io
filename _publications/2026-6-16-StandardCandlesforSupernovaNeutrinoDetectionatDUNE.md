@@ -1,6 +1,6 @@
 ---
 title: 'Standard Candles for Supernova Neutrino Detection at DUNE'
-authors:  Ting Cheng,  Matheus Hostert,  Pedro A.N. Machado,  Nityasa Mishra,  Adrian Thompson
+authors: Ting Cheng, Matheus Hostert, Pedro A.N. Machado, Nityasa Mishra, Adrian Thompson
 collection: publication
 permalink: /publication/2026-6-16-StandardCandlesforSupernovaNeutrinoDetectionatDUNE
 date: 2026-6-16

@@ -1,6 +1,6 @@
 ---
 title: 'Muon Colliders and the Neutrino Slice'
-authors:  Luc Bojorquez-Lopez,  Matheus Hostert,  Carlos A. Argüelles,  Zhen Liu
+authors: Luc Bojorquez-Lopez, Matheus Hostert, Carlos A. Argüelles, Zhen Liu
 collection: publication
 permalink: /publication/2024-12-18-MuonCollidersandtheNeutrinoSlice
 date: 2024-12-18

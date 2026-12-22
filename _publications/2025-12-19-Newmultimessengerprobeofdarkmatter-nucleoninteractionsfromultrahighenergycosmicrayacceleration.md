@@ -1,6 +1,6 @@
 ---
 title: 'New multimessenger probe of dark matter-nucleon interactions from ultrahigh energy cosmic ray acceleration'
-authors:  Stephan A. Meighen-Berger,  P.S. Bhupal Dev,  Matheus Hostert
+authors: Stephan A. Meighen-Berger, P.S. Bhupal Dev, Matheus Hostert
 collection: publication
 permalink: /publication/2025-12-19-Newmultimessengerprobeofdarkmatter-nucleoninteractionsfromultrahighenergycosmicrayacceleration
 date: 2025-12-19

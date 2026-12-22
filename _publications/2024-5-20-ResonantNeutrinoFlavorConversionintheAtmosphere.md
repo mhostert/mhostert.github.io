@@ -1,6 +1,6 @@
 ---
 title: 'Resonant Neutrino Flavor Conversion in the Atmosphere'
-authors:  Connor Sponsler,  Matheus Hostert,  Ivan Martinez-Soler,  Carlos A. Argüelles
+authors: Connor Sponsler, Matheus Hostert, Ivan Martinez-Soler, Carlos A. Argüelles
 collection: publication
 permalink: /publication/2024-5-20-ResonantNeutrinoFlavorConversionintheAtmosphere
 date: 2024-5-20

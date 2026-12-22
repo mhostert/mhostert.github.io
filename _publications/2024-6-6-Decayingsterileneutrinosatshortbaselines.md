@@ -1,6 +1,6 @@
 ---
 title: 'Decaying sterile neutrinos at short baselines'
-authors:  Matheus Hostert,  Kevin J. Kelly,  Tao Zhou
+authors: Matheus Hostert, Kevin J. Kelly, Tao Zhou
 collection: publication
 permalink: /publication/2024-6-6-Decayingsterileneutrinosatshortbaselines
 date: 2024-6-6

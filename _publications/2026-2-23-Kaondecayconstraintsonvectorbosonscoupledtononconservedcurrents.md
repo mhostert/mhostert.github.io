@@ -1,6 +1,6 @@
 ---
 title: 'Kaon decay constraints on vector bosons coupled to nonconserved currents'
-authors:  Matheus Hostert,  Maxim Pospelov,  Adrian Thompson
+authors: Matheus Hostert, Maxim Pospelov, Adrian Thompson
 collection: publication
 permalink: /publication/2026-2-23-Kaondecayconstraintsonvectorbosonscoupledtononconservedcurrents
 date: 2026-2-23

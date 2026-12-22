@@ -1,6 +1,6 @@
 ---
 title: 'Long-lived axionlike particles from tau decays'
-authors:  Yohei Ema,  Patrick J. Fox,  Matheus Hostert,  Tony Menzo,  Maxim Pospelov,  Anupam Ray,  Jure Zupan
+authors: Yohei Ema, Patrick J. Fox, Matheus Hostert, Tony Menzo, Maxim Pospelov, Anupam Ray, Jure Zupan
 collection: publication
 permalink: /publication/2025-7-21-Long-livedaxionlikeparticlesfromtaudecays
 date: 2025-7-21
