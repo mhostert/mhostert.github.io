@@ -1,0 +1,105 @@
+\newcommand{\me}{\textsc{Matheus Hostert}}
+\usepackage[most]{tcolorbox}
+
+\definecolor{rdaccent}{HTML}{1F3A5F}   % deep navy -- title bars, rules
+\definecolor{rdlight} {HTML}{F5F7F9}   % very light grey -- box fill
+\definecolor{rdmuted} {HTML}{5A6472}   % grey -- reference lines
+
+% Marker for papers led by a student or postdoc you supervise.
+\newcommand{\rdlead}{\textsuperscript{\textcolor{rdaccent}{$\dagger$}}}
+\newcommand{\rdhead}[2]{\textcolor{linkcolour}{\textbf{#1:}} #2}
+\newcommand{\rdsep}{,\;}
+% One research-direction box. #1 = heading, body = \rdblurb + \rdlist
+\newtcolorbox{researchbox}[1]{%
+  enhanced, 
+  breakable,
+  colback=white,
+  colframe=linkcolour,
+  boxrule=0.7pt,
+  arc=0pt, 
+  outer arc=0pt,
+  left=9pt, 
+  right=9pt, 
+  top=6pt, 
+  bottom=6pt,
+  boxsep=0pt,
+  title={#1},
+  % fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  toptitle=3pt, 
+  bottomtitle=3pt, 
+  lefttitle=9pt,
+  before skip=8pt, 
+  after skip=8pt,
+}
+
+% One-line description of the thrust (helps non-specialist reviewers).
+\newcommand{\rdblurb}[1]{{
+% \small
+% \itshape
+% \color{rdmuted}#1}
+\color{black}#1}
+\par\vspace{3pt}
+}
+
+\newlength{\rdlabelw}   \setlength{\rdlabelw}{0.9em}   % >= widest label
+\newlength{\rdlabelgap} \setlength{\rdlabelgap}{0.5em} % bullet-to-text gap
+ 
+\newenvironment{rdlist}
+  {\begin{list}{\textcolor{rdaccent}{\raisebox{1pt}{\footnotesize$\bullet$}}}%
+     {\setlength{\labelwidth}{\rdlabelw}%
+      \setlength{\labelsep}{\rdlabelgap}%
+      \setlength{\leftmargin}{\dimexpr\rdlabelw+\rdlabelgap\relax}%
+      \setlength{\itemindent}{0pt}%
+      \setlength{\listparindent}{0pt}%
+      \setlength{\itemsep}{2pt}%
+      \setlength{\topsep}{0pt}%
+      \setlength{\parsep}{0pt}%
+      \setlength{\partopsep}{0pt}%
+      \setlength{\rightmargin}{0pt}%
+      % Forces the label into a box of EXACTLY \labelwidth, left-aligned.
+      % Without this, any label wider than \labelwidth shoves the first
+      % line to the right by the excess.
+      \renewcommand{\makelabel}[1]{\makebox[\labelwidth][l]{##1}}
+      \interlinepenalty=10000\relax}}
+  {\end{list}}
+ 
+% #1 = title, #2 = authors, #3 = reference line
+% The trailing %% on every line are load-bearing: without them each newline
+% becomes a space, which both widens the label and inserts a space before
+% the comma after the title.
+\newcommand{\rdpaper}[3]{%
+  \item \textbf{%
+        % \small
+        #1%
+        }, #2, %
+        {%
+        % \small
+        % \color{rdmuted}%
+        #3%
+        }%
+}
+ 
+\newcommand{\rdpaperstar}[3]{%
+  \item[\footnotesize$\bigstar$] \textbf{%
+        % \small
+        #1%
+        }, #2, %
+        {%
+        % \small
+        % \color{rdmuted}%
+        #3%
+        }%
+}
+\newcommand{\rdpaperstaropen}[3]{%
+  \item[\footnotesize\FiveStarOpen] \textbf{%
+        % \small
+        #1%
+        }, #2, %
+        {%
+        % \small
+        % \color{rdmuted}%
+        #3%
+        }%
+}
