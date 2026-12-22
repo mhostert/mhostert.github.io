@@ -1,0 +1,93 @@
+# Configuration for cv_tools/update_cv.py
+#
+# The CV LaTeX sources live in cv/ (a git subtree of the Overleaf-linked
+# repository github.com/mhostert/MH_CV). This file holds everything the
+# updater needs that is not in INSPIRE or in _talks/.
+
+inspire_author: Matheus.Hostert.1
+
+# Citation metrics block in pubs.tex.
+metrics:
+  max_nauthors: 10      # "small-collaboration" cut
+  only_citeable: true   # INSPIRE "citeable" records (matches INSPIRE's citation summary)
+
+# Students and postdocs in the U. of Iowa group. Their names are wrapped in
+# \iowa{...} wherever they appear in a paper's author list.
+# `variants` lists other spellings used in author lists (regex allowed).
+iowa_group:
+  - name: Stephan Meighen-Berger
+    variants: ['Stephan A\. Meighen-Berger', 'Stephan Meighen-Berger']
+  - name: Aparajitha Karthikeyan
+  - name: Ju-Yeol Choi
+    variants: ['Ju-Yeol Choi', 'Joel Choi']
+  - name: Esmenaz Isik
+    variants: ['Esmenaz I[sş][iı]k']
+  - name: Sean Chisholm
+  - name: Yatharth Sirohi
+  - name: Landen Freeman
+  - name: Megan Murphy
+
+# Selected-talks table in talks.tex, generated from the website's _talks/.
+talks:
+  since: 04/2023
+  include_types:
+    - plenary talk
+    - invited talk
+    - colloquium
+    - WG5 convener (summary talk)
+  labels:                       # website type -> CV label
+    plenary talk: Plenary Talk
+    invited talk: Invited Talk
+    colloquium: Colloquium
+    WG5 convener (summary talk): Convener Opening Talk
+  mark_upcoming: true           # append "(upcoming)" to talks after today
+
+  # Per-talk overrides. `match` selects talks by date (MM/YYYY) and by
+  # case-insensitive substrings of venue and/or title.
+  # Set `skip: true` to drop a talk, or override `label` and `venue`
+  # (the venue string is printed verbatim, location included).
+  overrides:
+    - match: {date: 04/2023, venue: April Meeting}
+      venue: American Physical Society April meeting, Minneapolis, USA
+    - match: {date: 06/2023, venue: PhenoBR}
+      skip: true
+    - match: {date: 09/2024, venue: Fermilab Theory Seminar}
+      skip: true
+    - match: {date: 09/2024, venue: NuFact 2024}
+      label: Convener Opening and Closing Talks
+      venue: NuFact Workshop, Argonne National Laboratory
+    - match: {date: 09/2024, venue: Muon Collider meeting by the lake}
+      venue: Muon Collider Meeting by the Lake, USA
+    - match: {date: 06/2025, venue: Magnificent CEvNS}
+      venue: Magnificent CEvNS 2025, Brazil (virtual)
+    - match: {date: 06/2025, venue: NPN 2025}
+      label: Invited Talk
+      venue: NPN Cincinnati 2025, USA
+    - match: {date: 09/2025, venue: NuFact 2025}
+      venue: NuFact Workshop, University of Liverpool
+    - match: {date: 10/2025, venue: "Good News"}
+      skip: true
+    - match: {date: 12/2025, venue: Virginia Tech}
+      label: Keynote Talk
+      venue: Research Day at the Center for Neutrino Physics at Virginia Tech, USA
+    - match: {date: 12/2025, venue: B mesons}
+      venue: Violation of Fundamental Symmetries with B mesons, Fermilab, USA
+    - match: {date: 01/2026, venue: Fermilab Neutrino Seminar Series}
+      venue: Neutrino Physics Center Seminar Series, Fermilab, USA
+    - match: {date: 01/2026, venue: NPC Mini-Workshop}
+      venue: NPC Mini-Workshop on Short-Baseline Neutrino Anomalies, Fermilab, USA
+    - match: {date: 03/2026, venue: APS Global Summit, title: Muon Colliders}
+      venue: APS Global Summit 2026 (Muon Collider Session), USA
+    - match: {date: 03/2026, venue: APS Global Summit, title: Versatile}
+      venue: APS Global Summit 2026 (Neutrino Session), USA
+    - match: {date: 05/2026, venue: NPN}
+      label: Opening Theory Talk
+      venue: New Physics Opportunities at Neutrino Experiments (NPN 2026), Ibaraki, Japan
+    - match: {date: 07/2026, venue: Division of Particles and Fields}
+      venue: APS Division of Particles and Fields (DPF) 2026, USA
+
+  # Talks that are in the CV but not on the website.
+  extra:
+    - date: 09/2026
+      label: Convener Opening Talk
+      venue: NuFact Workshops, Tsung-Dao Lee Institute

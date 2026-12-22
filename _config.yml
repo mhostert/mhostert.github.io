@@ -149,6 +149,8 @@ exclude:
   - package.json
   - tmp
   - vendor
+  - cv
+  - cv_tools
 keep_files:
   - .git
   - .svn

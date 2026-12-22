@@ -1,0 +1,72 @@
+# Keep the LaTeX CV in cv/ up to date and mirrored to the Overleaf-linked repo.
+#
+# On every push to master that touches the CV, the talks, or the tools, on a
+# weekly schedule, and on demand, this job:
+#   1. merges any edits made in Overleaf (MH_CV) into cv/,
+#   2. refreshes citations, metrics, and talks with cv_tools/update_cv.py,
+#   3. commits the result to master,
+#   4. pushes cv/ to github.com/mhostert/MH_CV.
+#
+# Required secret: CV_REPO_TOKEN, a fine-grained personal access token with
+# "Contents: read and write" on mhostert/MH_CV.
+name: CV
+
+on:
+  push:
+    branches: [master]
+    paths: ["cv/**", "_talks/**", "cv_tools/**", ".github/workflows/cv.yml"]
+  schedule:
+    - cron: "0 13 * * 1" # Mondays, 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv
+  cancel-in-progress: false
+
+env:
+  CV_BRANCH: main
+
+jobs:
+  update-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests pyyaml
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge Overleaf edits into cv/
+        env:
+          CV_REMOTE_URL: https://x-access-token:${{ secrets.CV_REPO_TOKEN }}@github.com/mhostert/MH_CV.git
+        run: bash cv_tools/sync_overleaf.sh pull
+
+      - name: Update citations and talks
+        run: python cv_tools/update_cv.py
+
+      - name: Commit and push to the website repo
+        run: |
+          git add cv
+          if git diff --cached --quiet; then
+            echo "No CV changes."
+          else
+            git commit -m "CV: refresh citations, metrics, and talks"
+          fi
+          git push origin HEAD:master
+
+      - name: Push cv/ to MH_CV (Overleaf)
+        env:
+          CV_REMOTE_URL: https://x-access-token:${{ secrets.CV_REPO_TOKEN }}@github.com/mhostert/MH_CV.git
+        run: bash cv_tools/sync_overleaf.sh push
