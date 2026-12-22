@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Jekyll build output and caches (GitHub Pages builds the site from source)
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Locally installed gems (see .bundle/config and run_local.sh)
+/vendor/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# LaTeX build products
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
