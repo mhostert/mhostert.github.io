@@ -32,6 +32,9 @@ done
 cd "$(git rev-parse --show-toplevel)"
 step() { printf '\n\033[1m==> %s\033[0m\n' "$1"; }
 
+step "Git: pulling master (the CV Action commits there too)"
+git pull -q --rebase --autostash origin master
+
 step "Overleaf: merging edits from MH_CV"
 bash cv_tools/sync_overleaf.sh pull
 
@@ -66,5 +69,8 @@ if ! $assume_yes; then
   fi
 fi
 git commit -q -m "Update talks, publications, and CV ($(date +%Y-%m-%d))"
-git push -q origin HEAD
+if ! git push -q origin HEAD; then
+  echo "Push rejected: the CV Action probably committed meanwhile. Run 'git pull --rebase' and push again." >&2
+  exit 1
+fi
 echo "Pushed. The CV Action syncs cv/ to Overleaf; then pull GitHub changes in Overleaf."
