@@ -108,3 +108,11 @@ for row, item in talks.iterrows():
         md_filename = os.path.basename(md_filename)
         with open("../_talks/" + md_filename, "w") as f:
             f.write(md)
+
+
+# Keep the CV's selected-talks table (cv/talks.tex) and files/academic_CV.pdf
+# in sync with the talks just written (see cv_tools/README.md).
+import subprocess
+import sys
+
+subprocess.run([sys.executable, "../cv_tools/update_cv.py", "--talks-only", "--pdf"], check=False)
