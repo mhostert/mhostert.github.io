@@ -4,8 +4,9 @@
 # weekly schedule, and on demand, this job:
 #   1. merges any edits made in Overleaf (MH_CV) into cv/,
 #   2. refreshes citations, metrics, and talks with cv_tools/update_cv.py,
-#   3. commits the result to master,
-#   4. pushes cv/ to github.com/mhostert/MH_CV.
+#   3. rebuilds files/academic_CV.pdf if cv/ changed since the PDF was last committed,
+#   4. commits the result to master,
+#   5. pushes cv/ to github.com/mhostert/MH_CV.
 #
 # Required secret: CV_REPO_TOKEN, a fine-grained personal access token with
 # "Contents: read and write" on mhostert/MH_CV.
@@ -56,15 +57,42 @@ jobs:
       - name: Update citations and talks
         run: python cv_tools/update_cv.py
 
-      - name: Commit and push to the website repo
+      - name: Commit CV sources
         run: |
           git add cv
           if git diff --cached --quiet; then
-            echo "No CV changes."
+            echo "No CV source changes."
           else
             git commit -m "CV: refresh citations, metrics, and talks"
           fi
-          git push origin HEAD:master
+
+      - name: Does the PDF need a rebuild?
+        id: pdf
+        run: |
+          last=$(git log -1 --format=%H -- files/academic_CV.pdf)
+          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- cv; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the PDF (XeLaTeX, full TeX Live)
+        if: steps.pdf.outputs.build == 'true'
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv_short.tex
+          working_directory: cv
+          latexmk_use_xelatex: true
+
+      - name: Commit the PDF
+        if: steps.pdf.outputs.build == 'true'
+        run: |
+          cp cv/cv_short.pdf files/academic_CV.pdf
+          git add files/academic_CV.pdf
+          git diff --cached --quiet || git commit -m "CV: rebuild academic_CV.pdf"
+
+      - name: Push to the website repo
+        run: git push origin HEAD:master
 
       - name: Push cv/ to MH_CV (Overleaf)
         env:

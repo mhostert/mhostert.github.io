@@ -30,7 +30,10 @@ import argparse
 import datetime
 import difflib
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -40,6 +43,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CV_DIR = ROOT / "cv"
 TALKS_DIR = ROOT / "_talks"
+CV_MAIN = "cv_short"  # main .tex file in cv/
+PDF_OUT = ROOT / "files" / "academic_CV.pdf"
 CONFIG = yaml.safe_load((Path(__file__).parent / "config.yml").read_text())
 
 INSPIRE_API = "https://inspirehep.net/api/literature"
@@ -387,6 +392,9 @@ def build_talk_rows() -> tuple[list[str], int]:
         if ttype not in include or ym < since:
             continue
         venue = re.sub(r"\s+", " ", t["venue"]).strip()
+        years = {int(y) for y in re.findall(r"\b(20\d\d)\b", venue)}
+        if years and ym[0] not in years:
+            warn(f"talks: '{f.name}' is dated {t['date']} but the venue says {sorted(years)}. Check the talk sheet.")
         label = next((v for k, v in cfg["labels"].items() if k.lower() == ttype), ttype.title())
         text = f"{venue}, {t.get('location', '').strip()}".strip(", ")
         skip = False
@@ -402,6 +410,8 @@ def build_talk_rows() -> tuple[list[str], int]:
             skip = o.get("skip", False)
             label = o.get("label", label)
             text = o.get("venue", text)
+            if o.get("date"):
+                ym = parse_mmyyyy(o["date"])
             break
         if not skip:
             num = int(t.get("talk_number") or 0)
@@ -450,11 +460,46 @@ def write(path: Path, old: str, new: str, dry: bool) -> None:
         print(f"  {path.relative_to(ROOT)}: updated")
 
 
+def build_pdf() -> None:
+    """Compile cv/cv_short.tex with latexmk (XeLaTeX) and copy it to files/academic_CV.pdf."""
+    if not shutil.which("latexmk"):
+        print("latexmk not found: skipping the PDF (the GitHub Action builds it on push).")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copytree(CV_DIR, tmp, dirs_exist_ok=True)
+        cmd = ["latexmk", "-xelatex", "-interaction=nonstopmode", "-halt-on-error", f"{CV_MAIN}.tex"]
+        r = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True)
+        if r.returncode != 0:
+            print(r.stdout[-3000:])
+            sys.exit(f"LaTeX build failed (exit {r.returncode}).")
+        shutil.copy(Path(tmp) / f"{CV_MAIN}.pdf", PDF_OUT)
+    print(f"  {PDF_OUT.relative_to(ROOT)}: rebuilt")
+
+
+def print_warnings() -> None:
+    if warnings:
+        print("\nWarnings:")
+        for w in warnings:
+            print(f"  - {w}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="print a diff instead of writing files")
     ap.add_argument("--no-talks", action="store_true", help="skip regenerating the talks table")
+    ap.add_argument("--talks-only", action="store_true", help="only regenerate the talks table (no INSPIRE queries)")
+    ap.add_argument("--pdf", action="store_true", help="also rebuild files/academic_CV.pdf")
     args = ap.parse_args()
+
+    talks_path = CV_DIR / "talks.tex"
+    if args.talks_only:
+        old = talks_path.read_text(encoding="utf-8")
+        print("Files:")
+        write(talks_path, old, update_talks(old), args.dry_run)
+        if args.pdf and not args.dry_run:
+            build_pdf()
+        print_warnings()
+        return
 
     print(f"Querying INSPIRE for {CONFIG['inspire_author']} ...")
     records = inspire_get(f"a {CONFIG['inspire_author']}")
@@ -484,11 +529,11 @@ def main() -> None:
     write(cv_path, cv_old, cv, args.dry_run)
     write(talks_path, talks_old, talks, args.dry_run)
 
+    if args.pdf and not args.dry_run:
+        build_pdf()
+
     report_missing(records, seen | seen_cv)
-    if warnings:
-        print("\nWarnings:")
-        for w in warnings:
-            print(f"  - {w}")
+    print_warnings()
 
 
 if __name__ == "__main__":

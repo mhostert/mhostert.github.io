@@ -35,17 +35,19 @@ talks:
     - invited talk
     - colloquium
     - WG5 convener (summary talk)
+    - WG5 convener (introduction talk)
   labels:                       # website type -> CV label
     plenary talk: Plenary Talk
     invited talk: Invited Talk
     colloquium: Colloquium
     WG5 convener (summary talk): Convener Opening Talk
+    WG5 convener (introduction talk): Convener Opening Talk
   mark_upcoming: true           # append "(upcoming)" to talks after today
 
   # Per-talk overrides. `match` selects talks by date (MM/YYYY) and by
   # case-insensitive substrings of venue and/or title.
-  # Set `skip: true` to drop a talk, or override `label` and `venue`
-  # (the venue string is printed verbatim, location included).
+  # Set `skip: true` to drop a talk, or override `label`, `venue` (printed
+  # verbatim, location included), and `date` (MM/YYYY).
   overrides:
     - match: {date: 04/2023, venue: April Meeting}
       venue: American Physical Society April meeting, Minneapolis, USA
@@ -66,7 +68,7 @@ talks:
     - match: {date: 09/2025, venue: NuFact 2025}
       venue: NuFact Workshop, University of Liverpool
     - match: {date: 10/2025, venue: "Good News"}
-      skip: true
+      venue: "Good News: Neutrino Physics at a Muon Collider, USA"
     - match: {date: 12/2025, venue: Virginia Tech}
       label: Keynote Talk
       venue: Research Day at the Center for Neutrino Physics at Virginia Tech, USA
@@ -85,9 +87,12 @@ talks:
       venue: New Physics Opportunities at Neutrino Experiments (NPN 2026), Ibaraki, Japan
     - match: {date: 07/2026, venue: Division of Particles and Fields}
       venue: APS Division of Particles and Fields (DPF) 2026, USA
+    # The talk sheet dates NuFact 2026 as 09/2025. Drop `date` once the sheet is fixed
+    # (and change the match date to 09/2026).
+    - match: {date: 09/2025, venue: NuFact 2026}
+      date: 09/2026
+      venue: NuFact Workshop, Tsung-Dao Lee Institute, China
 
-  # Talks that are in the CV but not on the website.
-  extra:
-    - date: 09/2026
-      label: Convener Opening Talk
-      venue: NuFact Workshops, Tsung-Dao Lee Institute
+  # Talks that are in the CV but not on the website (same keys as overrides:
+  # date, label, venue).
+  extra: []
