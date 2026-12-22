@@ -13,10 +13,15 @@ REMOTE_URL="${CV_REMOTE_URL:-https://github.com/mhostert/MH_CV.git}"
 BRANCH="${CV_BRANCH:-main}"
 PREFIX=cv
 
+# actions/checkout stores the workflow's GITHUB_TOKEN as an http.extraheader for
+# github.com. That header would override the MH_CV token in REMOTE_URL, so clear it
+# for commands that talk to MH_CV.
+remote_git() { git -c "http.https://github.com/.extraheader=" "$@"; }
+
 cd "$(git rev-parse --show-toplevel)"
 
 pull() {
-  git fetch --quiet "$REMOTE_URL" "$BRANCH"
+  remote_git fetch --quiet "$REMOTE_URL" "$BRANCH"
   local remote_head split
   remote_head=$(git rev-parse FETCH_HEAD)
   split=$(git subtree split --prefix "$PREFIX" 2>/dev/null)
@@ -30,7 +35,7 @@ pull() {
 
 push() {
   echo "Pushing cv/ to MH_CV/$BRANCH ..."
-  git push "$REMOTE_URL" "$(git subtree split --prefix "$PREFIX"):refs/heads/$BRANCH"
+  remote_git push "$REMOTE_URL" "$(git subtree split --prefix "$PREFIX"):refs/heads/$BRANCH"
 }
 
 case "${1:-both}" in
